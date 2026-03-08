@@ -1,0 +1,248 @@
+/* Global Page Styles */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f2f4f8;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    color: #1a1a1a;
+}
+
+/* Main Game Box */
+.game-box {
+    width: 60%;
+    margin: 25px auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Labels */
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+/* Dropdowns */
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    height: 120px;
+    border-radius: 6px;
+    border: 1px solid #cccccc;
+    font-size: 16px;
+    resize: vertical;
+}
+
+/* Buttons */
+button {
+    background-color: #3066f6;
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 18px;
+    width: 100%;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #1e4ed8;
+}
+
+/* Hint, Score, RAG Response Boxes */
+#hintBox, #ragOutput, #scoreOutput {
+    background: #f7f9fc;
+    padding: 12px;
+    border-left: 4px solid #3066f6;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* Divider */
+hr {
+    margin: 25px 0;
+    border: none;
+    height: 1px;
+    background: #ddd;
+}
+
+/* ===== REWARD STYLES ===== */
+
+/* Reward Container (Floating Popup) */
+.reward-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.reward-container.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.reward-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.4);
+    text-align: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    min-width: 320px;
+    animation: pulseReward 0.6s ease-out;
+}
+
+.reward-header {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    animation: slideDown 0.5s ease-out;
+}
+
+.reward-message {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    animation: slideDown 0.5s ease-out 0.1s both;
+}
+
+.reward-score {
+    font-size: 16px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 8px;
+    animation: slideDown 0.5s ease-out 0.2s both;
+}
+
+.reward-xp {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #FFD700;
+    animation: bounce 0.6s ease-out 0.3s both;
+}
+
+/* Confetti particles */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    pointer-events: none;
+    z-index: 9998;
+    border-radius: 50%;
+    animation: confettiFall 2.5s ease-in forwards;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes pulseReward {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(5px);
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(100vh) rotateZ(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Reward Box Styling */
+#rewardBox {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Writing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>🎮 AI Prompt Writing Game</h1>
+
+<div class="game-box">
+
+    <label for="domainSelect">Select Domain:</label>
+    <select id="domainSelect"></select>
+
+    <label for="subdomainSelect">Select Subdomain:</label>
+    <select id="subdomainSelect"></select>
+
+    <label for="levelSelect">Select Level:</label>
+    <select id="levelSelect"></select>
+
+    <button onclick="loadQuestion()">Start Game</button>
+
+    <hr/>
+
+    <h2 id="questionText">Your question will appear here</h2>
+
+    <button onclick="showHint()">Show Hint</button>
+    <p id="hintBox"></p>
+
+    <textarea id="userPrompt" placeholder="Write your prompt here..."></textarea>
+
+    <button onclick="submitPrompt()">Submit Prompt</button>
+
+    <h3>✨ RAG Generated Prompt:</h3>
+    <p id="ragOutput"></p>
+
+    <h3>⭐ Your Prompt Score:</h3>
+    <p id="scoreOutput"></p>
+
+    <h3 id="rewardTitle" style="display:none;">🎉 Reward Unlocked!</h3>
+    <div id="rewardBox"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
