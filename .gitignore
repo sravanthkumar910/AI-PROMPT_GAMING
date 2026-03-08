@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+.DS_Store
+.env.local
+.env.*.local
+*.pem
+
+# Python virtual environments and cache
+venv/
+.venv/
+env/
+ENV/
+# Ignore venv Script folders (Windows virtualenv)
+**/Scripts/
+pyvenv.cfg
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+pip-wheel-metadata/
+__pypackages__/
